@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Raksha Bandhan Kapu Bhasa! 🪢✨ | From Kalpna Didi</title>
+  
+  <!-- Modern & Festive Google Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Rozha+One&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti Library for High-Energy Visuals -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CORE DESIGN TOKENS & 3D ENVIRONMENT
+       ========================================================================== */
+    :root {
+      --bg-dark-cosmic: #0a0105;
+      --bg-deep-maroon: #1c020b;
+      --bg-rich-crimson: #380617;
+      --gold-primary: #FFD700;
+      --gold-secondary: #FFB300;
+      --gold-bright: #FFF176;
+      --gold-glow: rgba(255, 215, 0, 0.45);
+      --festive-orange: #FF6D00;
+      --neon-emerald: #00E676;
+      --warm-cream: #FFF9E6;
+      --glass-bg: rgba(255, 249, 230, 0.07);
+      --glass-border: rgba(255, 215, 0, 0.28);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --glass-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 179, 0, 0.22);
+      
+      --font-main: 'Outfit', sans-serif;
+      --font-festive: 'Rozha One', serif;
+      --font-handwriting: 'Caveat', cursive;
+      --font-royal: 'Cinzel', serif;
+      --font-display: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-dark-cosmic);
+      color: var(--warm-cream);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      overflow-y: auto;
+      perspective: 1400px;
+    }
+
+    /* Cosmic Festive Background */
+    body {
+      background: radial-gradient(circle at 50% 15%, #4e0720 0%, #20030c 45%, #0d0106 80%, #050002 100%);
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Ambient Glowing 3D Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+    .orb-1 {
+      top: -15%;
+      left: -10%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, #ff5722, transparent 70%);
+    }
+    .orb-2 {
+      bottom: -15%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #ffd700, transparent 70%);
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      top: 40%;
+      left: 60%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, #d81b60, transparent 75%);
+      animation-delay: -3s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+      100% { transform: translate3d(60px, 40px, 0) scale(1.25); opacity: 0.6; }
+    }
+
+    /* Sparkle Particle Canvas */
+    #ambientCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating 3D Festive Stickers (Bulls, Teddies, Rakhis, Flowers) */
+    .bg-stickers-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .bg-sticker-3d {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.4;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6));
+      animation: stickerDrift linear infinite;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes stickerDrift {
+      0% {
+        transform: translateY(105vh) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(-15vh) rotateX(180deg) rotateY(360deg) rotateZ(180deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Global HUD Top Bar */
+    .global-hud-bar {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      width: 94%;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 90;
+      pointer-events: auto;
+    }
+
+    .hud-chip {
+      background: rgba(28, 2, 11, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      padding: 8px 18px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-hud-control {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(28, 2, 11, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      color: var(--gold-primary);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .btn-hud-control:hover {
+      transform: scale(1.12);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    /* ==========================================================================
+       2. MAIN VIEWPORT & 3D SCREEN TRANSITIONS (PC FULLSCREEN + MOBILE)
+       ========================================================================== */
+    #app-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5.5rem 1.5rem 2rem;
+      z-index: 10;
+      perspective: 1600px;
+    }
+
+    .screen {
+      position: absolute;
+      width: 100%;
+      max-width: 780px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.88) translateY(60px) rotateX(16deg);
+      transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0) rotateX(0deg);
+      position: relative;
+      width: 100%;
+    }
+
+    .screen.exit-left {
+      opacity: 0;
+      transform: scale(0.85) translateX(-120px) rotateY(-20deg);
+      pointer-events: none;
+    }
+
+    /* 3D Hologram Glass Card */
+    .card-3d-hologram {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 36px;
+      padding: 3rem 2.5rem;
+      box-shadow: var(--glass-shadow);
+      width: 100%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    }
+
+    @media (max-width: 600px) {
+      .card-3d-hologram {
+        padding: 2rem 1.4rem;
+        border-radius: 26px;
+      }
+    }
+
+    .card-3d-hologram::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.14) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .card-glow-edge {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.8), transparent 40%, rgba(255,109,0,0.7), transparent 80%, rgba(255,215,0,0.6));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Badges */
+    .sister-gold-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 87, 34, 0.3));
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.25);
+      animation: badgePulse 3s infinite ease-in-out;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+
+    /* Titles & Subtitles */
+    h1.festive-hero-title {
+      font-family: var(--font-festive);
+      font-size: 3.2rem;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #FFFDF0 0%, #FFD700 40%, #FFA000 70%, #FF6D00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 15px rgba(255, 145, 0, 0.4));
+    }
+
+    @media (max-width: 600px) {
+      h1.festive-hero-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    p.hinglish-hero-sub {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: rgba(255, 249, 230, 0.95);
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+
+    @media (max-width: 600px) {
+      p.hinglish-hero-sub {
+        font-size: 1.05rem;
+      }
+    }
+
+    .highlight-gold {
+      color: var(--gold-primary);
+      font-weight: 800;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .sister-signature-note {
+      font-family: var(--font-handwriting);
+      font-size: 1.6rem;
+      color: #FFE082;
+      margin-top: 1.2rem;
+      display: block;
+      transform: rotate(-1.5deg);
+    }
+
+    /* Epic 3D Action Buttons */
+    .btn-3d-epic {
+      background: linear-gradient(135deg, #FFD700 0%, #FF9100 50%, #E65100 100%);
+      color: #1a0209;
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 1.1rem 2.8rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(255, 145, 0, 0.5), 0 0 25px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-3d-epic:hover {
+      transform: scale(1.06) translateY(-4px);
+      box-shadow: 0 18px 45px rgba(255, 145, 0, 0.7), 0 0 35px rgba(255, 215, 0, 0.6);
+    }
+
+    .btn-3d-epic::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(60deg, transparent, rgba(255,255,255,0.5), transparent);
+      transform: rotate(30deg) translateX(-100%);
+      animation: shineLoop 3s infinite;
+    }
+
+    @keyframes shineLoop {
+      0%, 60% { transform: rotate(30deg) translateX(-100%); }
+      100% { transform: rotate(30deg) translateX(100%); }
+    }
+
+    /* ==========================================================================
+       3. SCREEN 1: 3D MANDALA RAKHI HERO
+       ========================================================================== */
+    .rakhi-stage-3d {
+      width: 200px;
+      height: 200px;
+      margin: 0.5rem auto 1.8rem;
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .rakhi-rotator-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateRakhi3D 6s infinite ease-in-out alternate;
+    }
+
+    @keyframes rotateRakhi3D {
+      0% { transform: rotateY(-25deg) rotateX(18deg) rotateZ(-5deg) translateY(0); }
+      100% { transform: rotateY(25deg) rotateX(-18deg) rotateZ(5deg) translateY(-18px); }
+    }
+
+    .rakhi-mandala-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 15px 30px rgba(255, 145, 0, 0.7));
+    }
+
+    .rakhi-golden-string {
+      position: absolute;
+      top: 50%;
+      left: -60px;
+      right: -60px;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #FF3D00, #FFD700, #FF3D00, transparent);
+      z-index: -1;
+      border-radius: 3px;
+      box-shadow: 0 0 15px rgba(255, 61, 0, 0.9);
+    }
+
+    /* ==========================================================================
+       4. SCREEN 2: 5-QUESTION SIBLING TRIVIA TOURNAMENT
+       ========================================================================== */
+    .trivia-arena {
+      width: 100%;
+      margin-top: 1.2rem;
+      text-align: left;
+    }
+
+    .trivia-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .trivia-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .trivia-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #FF6D00, #FFD700);
+      border-radius: 12px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .trivia-q-card {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 1.4rem;
+      line-height: 1.45;
+      font-family: var(--font-display);
+    }
+
+    @media (max-width: 600px) {
+      .trivia-q-card { font-size: 1.15rem; }
+    }
+
+    .trivia-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .trivia-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trivia-option-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 215, 0, 0.22);
+      border-radius: 20px;
+      padding: 1.1rem 1.3rem;
+      color: var(--warm-cream);
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .trivia-option-card:hover {
+      background: rgba(255, 215, 0, 0.16);
+      border-color: var(--gold-primary);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+    }
+
+    .trivia-option-card.correct {
+      background: rgba(0, 230, 118, 0.28) !important;
+      border-color: #00E676 !important;
+      color: #E8F5E9 !important;
+      box-shadow: 0 0 25px rgba(0, 230, 118, 0.45) !important;
+      transform: scale(1.03);
+    }
+
+    .trivia-option-card.wrong {
+      background: rgba(255, 23, 68, 0.28) !important;
+      border-color: #FF1744 !important;
+      color: #FFEBEE !important;
+      box-shadow: 0 0 25px rgba(255, 23, 68, 0.45) !important;
+    }
+
+    .opt-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .trivia-toast-feedback {
+      min-height: 52px;
+      font-size: 1.1rem;
+      color: #FFE082;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+    .trivia-toast-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. SCREEN 3: 3D ARENA TRAP (SUPER DODGE NO & MEGA YES)
+       ========================================================================== */
+    .mascots-stage-3d {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      margin: 0.5rem auto 1.5rem;
+    }
+
+    .mascot-avatar {
+      font-size: 5rem;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,0.6));
+      animation: mascotBounce 3s infinite alternate ease-in-out;
+      display: inline-block;
+    }
+
+    .mascot-bull {
+      animation-delay: -1.5s;
+    }
+
+    @keyframes mascotBounce {
+      0% { transform: translateY(0) rotate(-6deg) scale(1); }
+      100% { transform: translateY(-16px) rotate(6deg) scale(1.08); }
+    }
+
+    .trap-question-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px dashed rgba(255, 215, 0, 0.45);
+      border-radius: 24px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .trap-interactive-arena {
+      position: relative;
+      width: 100%;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 0.5rem;
+    }
+
+    #btnYesTrap {
+      background: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
+      color: #032011;
+      font-family: var(--font-main);
+      font-size: 1.35rem;
+      font-weight: 900;
+      padding: 1.1rem 2.4rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0, 230, 118, 0.5), 0 0 25px #00E676;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    #btnNoTrap {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 82, 82, 0.75);
+      color: #FF8A80;
+      font-family: var(--font-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, opacity 0.2s ease;
+      white-space: nowrap;
+      z-index: 18;
+      position: relative;
+    }
+
+    .taunt-status-label {
+      font-size: 1.05rem;
+      color: #FFD700;
+      font-weight: 700;
+      font-style: italic;
+      min-height: 30px;
+      margin-top: 0.8rem;
+    }
+
+    /* ==========================================================================
+       6. SCREEN 4: 3D ENVELOPE CEREMONY, FLYING COSMOS & AUDIO PLAYER
+       ========================================================================== */
+    #screen-4 {
+      max-width: 100%;
+      width: 100%;
+      padding: 0;
+    }
+
+    /* 3D Envelope Opening Phase */
+    .envelope-ceremony-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 2.5rem 1rem;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .envelope-3d-box {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background: #800020;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(255, 160, 0, 0.5);
+      cursor: pointer;
+      perspective: 1200px;
+      border: 2.5px solid var(--gold-primary);
+      margin-bottom: 2.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-3d-box:hover {
+      transform: translateY(-10px) scale(1.04);
+    }
+
+    .envelope-flap-3d {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 110px solid #a3082e;
+      transform-origin: top;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+    }
+
+    .envelope-3d-box.open .envelope-flap-3d {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-golden-seal {
+      position: absolute;
+      top: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, #FFD700 0%, #FF8F00 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      z-index: 6;
+      transition: opacity 0.4s ease;
+    }
+
+    .envelope-3d-box.open .envelope-golden-seal {
+      opacity: 0;
+    }
+
+    .envelope-peek-letter {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      background: #FFFDF0;
+      color: #2b040f;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      font-family: var(--font-festive);
+      font-size: 1.25rem;
+      z-index: 2;
+      transition: transform 0.85s ease 0.3s;
+    }
+
+    .envelope-3d-box.open .envelope-peek-letter {
+      transform: translateY(-100px) scale(1.15);
+    }
+
+    /* FULLSCREEN 3D FLYING PHOTO UNIVERSE */
+    .finale-universe-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .finale-universe-fullscreen.active {
+      display: flex;
+    }
+
+    /* 3D Cosmos Space for Flying Photos */
+    #flyingCosmosLayer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      perspective: 1600px;
+      overflow: hidden;
+      z-index: 32;
+      pointer-events: none;
+    }
+
+    /* 3D Flying Photo Polaroid */
+    .flying-polaroid-3d {
+      position: absolute;
+      width: 150px;
+      background: #FFFFFF;
+      padding: 8px 8px 18px 8px;
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 215, 0, 0.25);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+      user-select: none;
+      transform-style: preserve-3d;
+    }
+
+    @media (max-width: 600px) {
+      .flying-polaroid-3d {
+        width: 110px;
+        padding: 5px 5px 14px 5px;
+      }
+    }
+
+    .flying-polaroid-3d:hover {
+      box-shadow: 0 25px 50px rgba(255, 215, 0, 0.8), 0 0 35px #FFD700 !important;
+      z-index: 100 !important;
+    }
+
+    .flying-polaroid-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #111;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .flying-polaroid-img {
+        height: 100px;
+      }
+    }
+
+    .flying-polaroid-caption {
+      font-family: var(--font-handwriting);
+      font-size: 1.1rem;
+      color: #2b040f;
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 16px;
+      background: rgba(255, 235, 59, 0.85);
+      border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+
+    /* Flying 3D Stickers */
+    .flying-cosmos-sticker {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+    }
+
+    /* Docked Control Deck & Sister's Audio Station */
+    .finale-control-dock {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(20, 2, 8, 0.9);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      border-radius: 30px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 145, 0, 0.3);
+      z-index: 45;
+      margin-bottom: 0.5rem;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    .dock-header-title {
+      font-family: var(--font-festive);
+      font-size: 1.75rem;
+      color: var(--gold-primary);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dock-body-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(255, 249, 230, 0.95);
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    /* Sister's Recorded Audio Note Station */
+    .sister-audio-station {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      border-radius: 22px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 0.8rem;
+    }
+
+    .audio-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .audio-station-label {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #FFE082;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 3D Equalizer Spectrum Animation */
+    .spectrum-eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 24px;
+    }
+
+    .spectrum-bar {
+      width: 4px;
+      background: linear-gradient(to top, #FF6D00, #FFD700);
+      border-radius: 3px;
+      height: 4px;
+      transition: height 0.1s ease;
+    }
+
+    .sister-audio-station.playing .spectrum-bar:nth-child(1) { animation: eqBounce 0.5s infinite alternate ease-in-out; }
+    .sister-audio-station.playing .spectrum-bar:nth-child(2) { animation: eqBounce 0.7s infinite alternate ease-in-out 0.1s; }
+    .sister-audio-station.playing .spectrum-bar:nth-child(3) { animation: eqBounce 0.4s infinite alternate ease-in-out 0.2s; }
+    .sister-audio-station.playing .spectrum-bar:nth-child(4) { animation: eqBounce 0.8s infinite alternate ease-in-out 0.15s; }
+    .sister-audio-station.playing .spectrum-bar:nth-child(5) { animation: eqBounce 0.6s infinite alternate ease-in-out 0.25s; }
+    .sister-audio-station.playing .spectrum-bar:nth-child(6) { animation: eqBounce 0.75s infinite alternate ease-in-out 0.05s; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 24px; }
+    }
+
+    /* Audio Controls */
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-play-voice-mega {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFD700, #FF9100);
+      border: none;
+      color: #1a0209;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 145, 0, 0.5);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-play-voice-mega:hover {
+      transform: scale(1.1);
+    }
+
+    .audio-timeline-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .audio-progress-rail {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .audio-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF6D00, #FFD700);
+      border-radius: 12px;
+    }
+
+    .audio-timestamps-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-display);
+    }
+
+    .btn-replay-voice {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #FFE082;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-replay-voice:hover {
+      background: rgba(255, 215, 0, 0.25);
+    }
+
+    /* Action Buttons in Dock */
+    .dock-action-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 1.2rem;
+    }
+
+    .btn-letter-view {
+      flex: 1;
+      background: linear-gradient(135deg, #FFB300, #FF6D00);
+      border: none;
+      color: #1a0209;
+      font-weight: 800;
+      padding: 0.9rem 1.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 109, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-send-sister-hug {
+      flex: 1;
+      background: linear-gradient(135deg, #FF4081, #F50057);
+      border: none;
+      color: white;
+      font-weight: 800;
+      padding: 0.9rem 1.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 0, 87, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-letter-view:hover, .btn-send-sister-hug:hover {
+      transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       7. HIGH-DEF 3D MEDIA & LETTER MODAL
+       ========================================================================== */
+    #mediaModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 1, 4, 0.92);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1.5rem;
+    }
+    #mediaModal.active {
+      display: flex;
+    }
+
+    .modal-3d-box {
+      background: #FFFFFF;
+      padding: 16px 16px 28px 16px;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 35px 80px rgba(0,0,0,0.9), 0 0 50px rgba(255, 215, 0, 0.6);
+      text-align: center;
+      animation: modal3DPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    @keyframes modal3DPop {
+      0% { transform: scale(0.6) rotateX(20deg) rotateY(-20deg); opacity: 0; }
+      100% { transform: scale(1) rotateX(0deg) rotateY(0deg); opacity: 1; }
+    }
+
+    .modal-media-display {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .modal-caption-text {
+      font-family: var(--font-handwriting);
+      font-size: 1.6rem;
+      color: #2b040f;
+      margin-top: 14px;
+      font-weight: 800;
+    }
+
+    .modal-close-cross {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 44px;
+      height: 44px;
+      background: #FF1744;
+      color: white;
+      border: 3px solid white;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease;
+    }
+    .modal-close-cross:hover {
+      transform: scale(1.15) rotate(90deg);
+    }
+
+    /* Global Toast */
+    #globalToast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: rgba(26, 2, 10, 0.96);
+      border: 2px solid var(--gold-primary);
+      color: var(--warm-cream);
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 25px rgba(255, 215, 0, 0.4);
+      z-index: 300;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #globalToast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Sparkle Particle Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- 3D Background Floating Stickers -->
+  <div class="bg-stickers-layer" id="bgStickersLayer"></div>
+
+  <!-- Global HUD Bar -->
+  <header class="global-hud-bar">
+    <div class="hud-chip">
+      <span>🪢</span> <span>Kapu Bhasa & Kalpna Portal</span>
+    </div>
+    <div class="hud-controls">
+      <button class="btn-hud-control" id="btnFullscreen" title="Toggle Fullscreen">⛶</button>
+      <button class="btn-hud-control" id="btnSoundFX" title="Toggle Sound FX">🔔</button>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="globalToast">Raksha Bandhan 3D Surprise Loaded! ✨</div>
+
+  <!-- ==========================================================================
+       MAIN APP CONTAINER
+       ========================================================================== -->
+  <main id="app-viewport">
+
+    <!-- ======================================================================
+         SCREEN 1: THE GREETING (3D RAKHI MANDALA HERO)
+         ====================================================================== -->
+    <section class="screen active" id="screen-1">
+      <div class="card-3d-hologram" id="cardGreeting">
+        <div class="card-glow-edge"></div>
+
+        <div class="sister-gold-badge">
+          <span>💌</span> Special Delivery from Didi
+        </div>
+
+        <!-- 3D Rotating Mandala Rakhi -->
+        <div class="rakhi-stage-3d">
+          <div class="rakhi-golden-string"></div>
+          <div class="rakhi-rotator-3d">
+            <svg class="rakhi-mandala-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="75" fill="url(#outerGold)" opacity="0.35"/>
+              <!-- Outer Golden Ornate Star Points -->
+              <g id="ornateStar">
+                <circle cx="80" cy="18" r="11" fill="#FFB300"/>
+                <circle cx="124" cy="36" r="11" fill="#FF8F00"/>
+                <circle cx="142" cy="80" r="11" fill="#FFB300"/>
+                <circle cx="124" cy="124" r="11" fill="#FF8F00"/>
+                <circle cx="80" cy="142" r="11" fill="#FFB300"/>
+                <circle cx="36" cy="124" r="11" fill="#FF8F00"/>
+                <circle cx="18" cy="80" r="11" fill="#FFB300"/>
+                <circle cx="36" cy="36" r="11" fill="#FF8F00"/>
+              </g>
+              <!-- Deep Royal Maroon Plate -->
+              <circle cx="80" cy="80" r="54" fill="#800020" stroke="#FFD700" stroke-width="4"/>
+              <!-- Radiant Filigree Circle -->
+              <circle cx="80" cy="80" r="38" fill="#C2185B" stroke="#FFE082" stroke-width="3"/>
+              <!-- Sparkling Ruby Heart Center -->
+              <circle cx="80" cy="80" r="22" fill="url(#rubyCore)"/>
+              <circle cx="74" cy="74" r="6" fill="#FFFFFF" opacity="0.85"/>
+              <!-- Pearls -->
+              <circle cx="80" cy="48" r="4" fill="#FFF9E6"/>
+              <circle cx="80" cy="112" r="4" fill="#FFF9E6"/>
+              <circle cx="48" cy="80" r="4" fill="#FFF9E6"/>
+              <circle cx="112" cy="80" r="4" fill="#FFF9E6"/>
+              <!-- Gradients -->
+              <defs>
+                <radialGradient id="outerGold" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stop-color="#FFF9C4"/>
+                  <stop offset="100%" stop-color="#FF6F00"/>
+                </radialGradient>
+                <radialGradient id="rubyCore" cx="0.3" cy="0.3" r="0.7">
+                  <stop offset="0%" stop-color="#FF5252"/>
+                  <stop offset="60%" stop-color="#D81B60"/>
+                  <stop offset="100%" stop-color="#4A0017"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="festive-hero-title">Hii Kapu Bhasa! 👋</h1>
+
+        <p class="hinglish-hero-sub">
+          Kaisa hai tu? <br />
+          <span class="highlight-gold">Happy Raksha Bandhan! 🪢✨</span>
+        </p>
+
+        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.88); margin-bottom: 2rem; max-width: 580px; margin-left: auto; margin-right: auto;">
+          Pata hai tu mujhse chhota hai par natak hamesha bade bhasa wale karta hai! 😂 Tere liye Didi ne ek full 3D interactive surprise ready kiya hai...
+        </p>
+
+        <button class="btn-3d-epic" id="btnStartJourney">
+          Let's Start! 🚀
+        </button>
+
+        <span class="sister-signature-note">~ Sibling mode: 100% Activated 🧸🐂</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: 5-QUESTION SIBLING TRIVIA TOURNAMENT
+         ====================================================================== -->
+    <section class="screen" id="screen-2">
+      <div class="card-3d-hologram" id="cardTrivia">
+        <div class="card-glow-edge"></div>
+
+        <div class="sister-gold-badge">
+          <span>🧠</span> Stage 1: Kapu Bhasa Reality Check
+        </div>
+
+        <div class="trivia-arena">
+          <div class="trivia-stats-bar">
+            <span id="triviaProgressLabel">Question 1 of 5</span>
+            <span id="siblingBondScore">Sibling Bond: +1000 XP 🔥</span>
+          </div>
+
+          <div class="trivia-progress-track">
+            <div class="trivia-progress-fill" id="triviaProgressFill"></div>
+          </div>
+
+          <div class="trivia-q-card" id="triviaQuestionText">
+            Loading question...
+          </div>
+
+          <div class="trivia-options-grid" id="triviaOptionsGrid">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div class="trivia-toast-feedback" id="triviaFeedback"></div>
+        </div>
+
+        <button class="btn-3d-epic" id="btnNextLevelUnlock" style="display: none;">
+          Next Stage Unlocked 🔓
+        </button>
+
+        <span class="sister-signature-note">~ Didi sab janti hai! 🕵️‍♀️</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: THE 3D ARENA TRAP (SUPER DODGING NO BUTTON)
+         ====================================================================== -->
+    <section class="screen" id="screen-3">
+      <div class="card-3d-hologram" id="cardTrap">
+        <div class="card-glow-edge"></div>
+
+        <div class="sister-gold-badge">
+          <span>🤫</span> Stage 2: Confidential Confession
+        </div>
+
+        <!-- 3D Mascot Arena -->
+        <div class="mascots-stage-3d">
+          <span class="mascot-avatar mascot-teddy">🧸</span>
+          <span class="mascot-avatar mascot-bull" title="Mera pyara sa stubborn bull!">🐂</span>
+        </div>
+
+        <div class="trap-question-box">
+          <p style="font-size: 1.35rem; font-weight: 800; color: #FFF; font-family: var(--font-display);">
+            "Kapu Bhasa... I want to say something very serious to you."
+          </p>
+          <p style="font-size: 1.1rem; color: #FFE082; margin-top: 6px;">
+            Dhyan se sunega na meri baat? 🥺👉👈
+          </p>
+        </div>
+
+        <!-- Dodging Arena -->
+        <div class="trap-interactive-arena" id="trapArena">
+          <button id="btnYesTrap">Yes 💕</button>
+          <button id="btnNoTrap">No 🙅‍♂️</button>
+        </div>
+
+        <div class="taunt-status-label" id="trapTauntStatus">
+          (Hint: 'No' dabana namumkin hai! Sahi button YES hai! 😜)
+        </div>
+
+        <span class="sister-signature-note">~ Didi ke samne kisi ki nahi chalti! 👑</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: THE GRAND 3D ENVELOPE CEREMONY
+         ====================================================================== -->
+    <section class="screen" id="screen-4">
+      <div class="envelope-ceremony-stage" id="envelopeCeremonyStage">
+        <div class="sister-gold-badge">
+          <span>🎁</span> Final Surprise Unlocked!
+        </div>
+
+        <h2 class="festive-hero-title" style="font-size: 2.4rem; margin-bottom: 0.6rem;">
+          Special Envelope for Kapu Bhasa! 💌
+        </h2>
+        <p style="font-size: 1.15rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem;">
+          Tap the golden Rakhi wax seal to open your memory cosmos! ✨
+        </p>
+
+        <div class="envelope-3d-box" id="rakhiEnvelopeBox" title="Click to Open!">
+          <div class="envelope-flap-3d"></div>
+          <div class="envelope-golden-seal">🪢</div>
+          <div class="envelope-peek-letter">
+            <span>Happy Rakhi</span>
+            <span style="font-size: 0.95rem; color: #800020; font-weight: 800; font-family: var(--font-main);">To Kapu Bhasa ❤️</span>
+          </div>
+        </div>
+
+        <button class="btn-3d-epic" id="btnOpenEnvelopeAction">
+          Open Envelope ✉️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       SCREEN 4 (PHASE B): FULLSCREEN 3D FLYING PHOTO COSMOS & AUDIO DOCK
+       ========================================================================== -->
+  <div class="finale-universe-fullscreen" id="finaleCosmosUniverse">
+    
+    <!-- 3D Endless Flying Photos Layer -->
+    <div id="flyingCosmosLayer"></div>
+
+    <!-- Top Floating Header -->
+    <div style="width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; z-index: 45;">
+      <div class="hud-chip">
+        <span>🌸</span> <span>Kapu Bhasa & Kalpna Memory Cosmos ✨</span>
+      </div>
+      <div class="hud-chip" style="font-size: 0.85rem; color: #FFE082;">
+        Click any flying photo to inspect 📸
+      </div>
+    </div>
+
+    <!-- Bottom Glassmorphic Control Deck & Audio Station -->
+    <div class="finale-control-dock">
+      <div class="dock-header-title">
+        <span>💌</span> Pyare Kapu Bhasa Ke Liye
+      </div>
+
+      <div class="dock-body-text">
+        <p>
+          Hii <strong>Kapu Bhasa</strong>! Chahe hum kitna bhi lad lein, ek doosre ke snacks chori karein, ya tu mujhe kitna bhi irritate kare—tu hamesha mera sabse pyara chhota bhai rahega (chahe tu kitna bhi bada ho jaye aur bhaiya banne ki acting kare! 🐂🧸).
+        </p>
+        <p>
+          Thank you hamesha meri side lene ke liye. Always stay happy, healthy and blessed! Happy Raksha Bandhan meri jaan! ✨
+        </p>
+      </div>
+
+      <!-- Sister's Recorded Audio Note Station -->
+      <div class="sister-audio-station" id="sisterAudioStation">
+        <div class="audio-header-row">
+          <div class="audio-station-label">
+            <span>🎙️</span> Didi's Recorded Voice Note
+          </div>
+          <div class="spectrum-eq-bars">
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+          </div>
+        </div>
+
+        <div class="audio-controls-row">
+          <button class="btn-play-voice-mega" id="btnToggleVoiceAudio" title="Play / Pause Voice Note">
+            ▶
+          </button>
+
+          <div class="audio-timeline-box">
+            <div class="audio-progress-rail" id="voiceProgressRail">
+              <div class="audio-progress-fill" id="voiceProgressFill"></div>
+            </div>
+            <div class="audio-timestamps-row">
+              <span id="lblAudioCurrent">0:00</span>
+              <span id="lblAudioTotal">0:00</span>
+            </div>
+          </div>
+
+          <button class="btn-replay-voice" id="btnReplayVoice">
+            🔁 Again
+          </button>
+        </div>
+      </div>
+
+      <!-- Dock Action Buttons -->
+      <div class="dock-action-row">
+        <button class="btn-letter-view" id="btnViewHandwrittenLetter">
+          View Didi's Letter 📜
+        </button>
+        <button class="btn-send-sister-hug" id="btnSendMegaHug">
+          Send Didi A Tight Hug! 🫂💖
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       HIGH-DEFINITION 3D MEDIA & LETTER MODAL
+       ========================================================================== */
+  -->
+  <div id="mediaModal">
+    <div class="modal-3d-box">
+      <button class="modal-close-cross" id="btnCloseMediaModal">✕</button>
+      <div id="modalMediaContainer">
+        <img src="" alt="Memory" class="modal-media-display" id="modalImageDisplay" />
+      </div>
+      <div class="modal-caption-text" id="modalCaptionDisplay">Cute Memory</div>
+    </div>
+  </div>
+
+  <!-- Audio Element for Kalpna Voice Note -->
+  <audio id="kalpnaVoiceAudioTag" preload="auto">
+    <source src="photos/Kalpna voice msg.ogg" type="audio/ogg">
+    <source src="photos/Kalpna voice msg.ogg" type="audio/mp3">
+  </audio>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: COMPLETE MEDIA REGISTRY, 3D FLYING ENGINE & INTERACTION
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. COMPLETE MEDIA CONFIGURATION (ALL 38 USER PHOTOS & VIDEOS + VOICE NOTE)
+       ========================================================================== */
+    const RAKHI_APP_DATA = {
+      brotherName: "Kapu Bhasa",
+      affectionateNick: "Kapu Bhasa",
+      sisterName: "Kalpna",
+      
+      voiceNoteUrl: "photos/Kalpna voice msg.ogg",
+      letterUrl: "photos/letter.png",
+
+      // Complete photo library from photos/ folder
+      photos: [
+        { url: "photos/IMG-20260119-WA0017.jpg", caption: "Kapu Bhasa & Didi Forever 💖" },
+        { url: "photos/IMG-20260119-WA0019.jpg", caption: "Partner in Crime 🕵️‍♂️" },
+        { url: "photos/IMG-20260122-WA0009.jpg", caption: "Car Rides & Gossip 🚗" },
+        { url: "photos/IMG-20260122-WA0010.jpg", caption: "Family Vibing 🌟" },
+        { url: "photos/IMG-20260122-WA0012.jpg", caption: "Cute Chaos Moments 😂" },
+        { url: "photos/IMG-20260122-WA0013.jpg", caption: "Model Pose Kapu Bhasa 😎" },
+        { url: "photos/IMG-20260122-WA0014.jpg", caption: "Didi's Favorite Boy 🥰" },
+        { url: "photos/IMG-20260122-WA0015.jpg", caption: "Selfie King 🤳" },
+        { url: "photos/IMG-20260122-WA0016.jpg", caption: "Pure Sibling Bond ✨" },
+        { url: "photos/IMG-20260122-WA0017.jpg", caption: "Mera Pyara Bull 🐂" },
+        { url: "photos/IMG-20260122-WA0018.jpg", caption: "Always Teasing Didi 😜" },
+        { url: "photos/IMG-20260122-WA0019.jpg", caption: "Chashmish Duo 👓" },
+        { url: "photos/IMG-20260122-WA0020.jpg", caption: "Unbreakable Sibling Love 🛡️" },
+        { url: "photos/IMG-20260122-WA0021.jpg", caption: "Smile Always Kapu Bhasa 🌸" },
+        { url: "photos/IMG-20260122-WA0022.jpg", caption: "Best Memories 📸" },
+        { url: "photos/IMG-20260122-WA0023.jpg", caption: "Superstar Vibes 🌟" },
+        { url: "photos/IMG-20260122-WA0024.jpg", caption: "Photo Booth Craziness 🎞️" },
+        { url: "photos/IMG-20260122-WA0025.jpg", caption: "Side by Side Forever 👫" },
+        { url: "photos/IMG-20260122-WA0026.jpg", caption: "Cutest Smiles 😄" },
+        { url: "photos/IMG-20260122-WA0027.jpg", caption: "Nature Walk Fun 🌿" },
+        { url: "photos/IMG-20260122-WA0028.jpg", caption: "Hoodie Season ❄️" },
+        { url: "photos/IMG-20260122-WA0029.jpg", caption: "Happy Soul 🌈" },
+        { url: "photos/IMG-20260123-WA0004.jpg", caption: "Study & Chill 📚" },
+        { url: "photos/IMG-20260123-WA0005.jpg", caption: "Handsome Bhai 🕶️" },
+        { url: "photos/IMG-20260123-WA0006.jpg", caption: "Golden Memories 🏵️" },
+        { url: "photos/IMG-20260123-WA0007.jpg", caption: "Campus Walk 🏛️" },
+        { url: "photos/IMG-20260124-WA0000.jpg", caption: "Sunshine Kapu Bhasa ☀️" },
+        { url: "photos/IMG-20260124-WA0001.jpg", caption: "Chill Mode On 🌴" },
+        { url: "photos/IMG-20260124-WA0035.jpg", caption: "Together is Best Place 💕" },
+        { url: "photos/IMG-20260124-WA0039.jpg", caption: "Family Gathering 🎊" },
+        { url: "photos/IMG-20260124-WA0052.jpg", caption: "Squad Goals 🏆" },
+        { url: "photos/IMG-20260124-WA0054.jpg", caption: "Celebration Moments 🍰" },
+        { url: "photos/IMG-20260124-WA0056.jpg", caption: "Forever Team 🤝" },
+        { url: "photos/IMG-20260125-WA0005.jpg", caption: "Festival Lights 🪔" },
+        { url: "photos/IMG-20260125-WA0007.jpg", caption: "Mall Outing 🛍️" },
+        { url: "photos/IMG-20260125-WA0009.jpg", caption: "Fun Times Always 🎉" },
+        { url: "photos/Screenshot_20260121_131751.jpg", caption: "Caught on Camera 📱" },
+        { url: "photos/Screenshot_20260405_102052.jpg", caption: "Sibling Bond Strong ❤️" }
+      ],
+
+      // Videos in photos/ folder
+      videos: [
+        "photos/VID-20260826-WA0001.mp4",
+        "photos/VID-20260826-WA0002.mp4",
+        "photos/VID-20260826-WA0003.mp4",
+        "photos/VID-20260827-WA0001.mp4"
+      ],
+
+      // Floating cosmos stickers
+      floatingStickers: ["🐂", "🧸", "🪢", "🌸", "💖", "🏵️", "🌼", "✨", "🐂", "🧸"]
+    };
+
+    /* ==========================================================================
+       2. SYNTHESIZED WEB AUDIO SOUND FX ENGINE
+       ========================================================================== */
+    class WebAudioFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+      }
+
+      playTone(freq, type, duration, gainVal = 0.25) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      pop() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.frequency.setValueAtTime(450, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(850, this.ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+
+      whoosh() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(700, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(200, this.ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.16);
+        } catch (e) {}
+      }
+
+      fanfare() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          notes.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            const startTime = this.ctx.currentTime + (i * 0.09);
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.3, startTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.45);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 0.45);
+          });
+        } catch (e) {}
+      }
+
+      buzzer() {
+        this.playTone(130, 'sawtooth', 0.25, 0.3);
+      }
+    }
+
+    const sound = new WebAudioFX();
+
+    // Sound FX Toggle
+    const btnSoundFX = document.getElementById('btnSoundFX');
+    btnSoundFX.addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      btnSoundFX.textContent = sound.muted ? '🔇' : '🔔';
+      showToast(sound.muted ? "Sound FX Muted" : "Sound FX Enabled 🔔");
+    });
+
+    // Fullscreen Toggle
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    btnFullscreen.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        btnFullscreen.textContent = '🗗';
+        showToast("Fullscreen Mode Activated ⛶");
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        btnFullscreen.textContent = '⛶';
+      }
+    });
+
+    /* ==========================================================================
+       3. AMBIENT SPARKLE PARTICLES CANVAS
+       ========================================================================== */
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let sparkleParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class SparkleDust {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.8 + 0.6;
+        this.speedY = -(Math.random() * 0.6 + 0.2);
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.8 + 0.15;
+        this.fadeSpeed = Math.random() * 0.015 + 0.005;
+        this.color = Math.random() > 0.45 ? '#FFD700' : '#FF6D00';
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.alpha += this.fadeSpeed;
+        if (this.alpha >= 0.85 || this.alpha <= 0.1) this.fadeSpeed = -this.fadeSpeed;
+        if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+          this.reset();
+          this.y = canvas.height + 5;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 55; i++) {
+      sparkleParticles.push(new SparkleDust());
+    }
+
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sparkleParticles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateSparkles);
+    }
+    animateSparkles();
+
+    /* ==========================================================================
+       4. BACKGROUND FLOATING 3D STICKERS
+       ========================================================================== */
+    const bgStickersLayer = document.getElementById('bgStickersLayer');
+    function initBgStickers() {
+      const stickers = RAKHI_APP_DATA.floatingStickers;
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'bg-sticker-3d';
+        span.textContent = stickers[Math.floor(Math.random() * stickers.length)];
+        span.style.left = `${Math.random() * 95}vw`;
+        span.style.animationDuration = `${Math.random() * 12 + 10}s`;
+        span.style.animationDelay = `${Math.random() * 9}s`;
+        span.style.fontSize = `${Math.random() * 1.5 + 1.8}rem`;
+        bgStickersLayer.appendChild(span);
+      }
+    }
+    initBgStickers();
+
+    /* Toast Notification Helper */
+    function showToast(msg) {
+      const toast = document.getElementById('globalToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /* ==========================================================================
+       5. 3D CARD TILT ON MOUSE & TOUCH
+       ========================================================================== */
+    function setupCard3DTilt(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+
+      const handleMove = (x, y) => {
+        const rect = card.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const rotateX = ((y - centerY) / (rect.height / 2)) * -9;
+        const rotateY = ((x - centerX) / (rect.width / 2)) * 9;
+        card.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      };
+
+      card.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1400px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+      });
+      card.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      card.addEventListener('touchend', () => {
+        card.style.transform = `perspective(1400px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+      });
+    }
+
+    setupCard3DTilt('cardGreeting');
+    setupCard3DTilt('cardTrivia');
+    setupCard3DTilt('cardTrap');
+
+    /* ==========================================================================
+       6. SCREEN NAVIGATION SYSTEM
+       ========================================================================== */
+    let currentScreen = 1;
+    function navigateToScreen(targetScreen) {
+      sound.pop();
+      const cur = document.getElementById(`screen-${currentScreen}`);
+      const next = document.getElementById(`screen-${targetScreen}`);
+      if (!next) return;
+
+      if (cur) {
+        cur.classList.remove('active');
+        cur.classList.add('exit-left');
+        setTimeout(() => cur.classList.remove('exit-left'), 700);
+      }
+
+      setTimeout(() => {
+        next.classList.add('active');
+        currentScreen = targetScreen;
+      }, 200);
+    }
+
+    document.getElementById('btnStartJourney').addEventListener('click', () => {
+      navigateToScreen(2);
+      renderTriviaQuestion(0);
+    });
+
+    /* ==========================================================================
+       7. SCREEN 2: 5-QUESTION SIBLING TRIVIA TOURNAMENT
+       ========================================================================== */
+    const triviaData = [
+      {
+        question: "Q1: Kapu Bhasa ka sabse bada top-secret superpower kya hai? 🤔",
+        options: [
+          { text: "Subah 12 baje tak ghode bech ke sona 😴", type: "funny", tease: "Haha! Ye toh daily ka uninterrupted talent hai! 🛌" },
+          { text: "Didi ke favorite chocolates chori karke gayab hona 🍫", type: "funny", tease: "Pakda gaya! Wrapper mujhe hamesha mil jata hai! 🕵️‍♀️" },
+          { text: "'Bas 5 min me aa raha hu' bolke 2 ghante gayab hona 🏃‍♂️", type: "funny", tease: "Legendary Kapu Bhasa excuse! ⏳" },
+          { text: "Ye sab kuch! (Expert in irritating Didi 🏆)", type: "correct", tease: "100% Sahi Answer! Tu sach me aafat hai! 😂🎉" }
+        ]
+      },
+      {
+        question: "Q2: Jab ghar pe Maggi ya Pizza banta hai toh Kapu Bhasa kya karta hai? 🍕",
+        options: [
+          { text: "'Main sirf 1 bite lunga' bolke pura saaf kar jata hai 🤤", type: "correct", tease: "Exact reality! 1 bite bolke plate gayab! 😂" },
+          { text: "Didi se bada hissa lene ke liye full drama karta hai ⚔️", type: "funny", tease: "Scale leke hissa naapne ka time aa gaya! 📏" },
+          { text: "Chupchap apna portion khata hai (Jhooth!) 🤥", type: "wrong", tease: "Itna shareef kab se ban gaya tu? 😜" },
+          { text: "Pehle photo khinchta hai fir sab chheen leta hai 📸", type: "funny", tease: "Social media update first, khana second! 😋" }
+        ]
+      },
+      {
+        question: "Q3: Honestly bata, Mera ma sabse legendary quality kya hai? 😎",
+        options: [
+          { text: "Har chhoti baat pe CID ban ke investigate karna 🕵️‍♀️", type: "funny", tease: "Didi se kuch nahi chhup sakta beta! 🔍" },
+          { text: "Emergency me bina interest ke pocket money sponsor karna 💸", type: "correct", tease: "Arey waah! Bank of Didi yaad aa gaya! 🤑" },
+          { text: "Duniya ki sabse caring, loving aur cool behen hona 💖", type: "correct", tease: "Awww! Sach bolne ke liye +1000 Sister Points! 🥰" },
+          { text: "Tera sara saand-jaisa nakhra chupchap jhelna 🐂", type: "correct", tease: "Sach me! Didi deserves a Bharat Ratna! 🥇" }
+        ]
+      },
+      {
+        question: "Q4: Agar Merako koi urgent kaam bolein toh Kapu Bhasa ka direct reaction kya hota hai? 📱",
+        options: [
+          { text: "'Kyu main hi kyu karu? Mummy dekho Didi ko!' 📢", type: "funny", tease: "Instant grievance to Mummy! Classic! 😂" },
+          { text: "'Pehle meri chocolate/treat confirm karo!' 🍫", type: "funny", tease: "Bina commission ke Kapu Bhasa hilta bhi nahi! 💼" },
+          { text: "'Abhi match/game chal raha hai' bolke taalna 🎮", type: "funny", tease: "Gamer excuse activated! 🕹️" },
+          { text: "Thoda natak karke end me chupchap kar dena (Good Boy ❤️)", type: "correct", tease: "Haan! Dil ka achha hai mera bhai! 💖" }
+        ]
+      },
+      {
+        question: "Q5: Aaj Rakhi pe Merako ko kya gift offer kar raha hai? 🎁",
+        options: [
+          { text: "10 rupay wali 5-Star aur dher sara pyaar 🌟", type: "funny", tease: "Kanjoos! Kam se kam Silk toh de! 😜" },
+          { text: "'Didi aap hi toh meri sabse badi gift ho' (Cheesy!) 🧀", type: "funny", tease: "Dialoguebaazi 100/100! But gift toh dena padega! 😂" },
+          { text: "Unlimited protection, respect aur full loyalty 🛡️", type: "correct", tease: "Mera real Hero! Sabse best gift! 👑" },
+          { text: "Jo bhi Didi maang le—Bhai hazir hai! 🏆", type: "correct", tease: "Aisa bhai har kisi ko mile! You are the best! 🎉" }
+        ]
+      }
+    ];
+
+    let currentQIdx = 0;
+    let siblingScore = 1000;
+    const triviaQuestionText = document.getElementById('triviaQuestionText');
+    const triviaOptionsGrid = document.getElementById('triviaOptionsGrid');
+    const triviaFeedback = document.getElementById('triviaFeedback');
+    const triviaProgressFill = document.getElementById('triviaProgressFill');
+    const triviaProgressLabel = document.getElementById('triviaProgressLabel');
+    const siblingBondScore = document.getElementById('siblingBondScore');
+    const btnNextLevelUnlock = document.getElementById('btnNextLevelUnlock');
+
+    function renderTriviaQuestion(idx) {
+      currentQIdx = idx;
+      const q = triviaData[idx];
+      triviaQuestionText.textContent = q.question;
+      triviaOptionsGrid.innerHTML = '';
+      triviaFeedback.className = 'trivia-toast-feedback';
+      triviaFeedback.textContent = '';
+      btnNextLevelUnlock.style.display = 'none';
+
+      triviaProgressLabel.textContent = `Question ${idx + 1} of ${triviaData.length}`;
+      triviaProgressFill.style.width = `${((idx + 1) / triviaData.length) * 100}%`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, i) => {
+        const card = document.createElement('button');
+        card.className = 'trivia-option-card';
+        card.innerHTML = `<span class="opt-chip">${letters[i]}</span> <span>${opt.text}</span>`;
+        card.addEventListener('click', () => onSelectTriviaAnswer(opt, card));
+        triviaOptionsGrid.appendChild(card);
+      });
+    }
+
+    function onSelectTriviaAnswer(opt, cardElement) {
+      const allCards = triviaOptionsGrid.querySelectorAll('.trivia-option-card');
+      allCards.forEach(c => c.style.pointerEvents = 'none');
+
+      if (opt.type === 'correct' || opt.type === 'funny') {
+        cardElement.classList.add('correct');
+        sound.fanfare();
+        siblingScore += 1000;
+        siblingBondScore.textContent = `Sibling Bond: +${siblingScore} XP 🔥`;
+        confetti({ particleCount: 40, spread: 65, origin: { y: 0.65 } });
+      } else {
+        cardElement.classList.add('wrong');
+        sound.buzzer();
+      }
+
+      triviaFeedback.textContent = opt.tease;
+      triviaFeedback.classList.add('show');
+
+      setTimeout(() => {
+        if (currentQIdx < triviaData.length - 1) {
+          setTimeout(() => renderTriviaQuestion(currentQIdx + 1), 1200);
+        } else {
+          btnNextLevelUnlock.style.display = 'inline-flex';
+          btnNextLevelUnlock.scrollIntoView({ behavior: 'smooth' });
+          showToast("Tournament Completed! Stage 2 Unlocked! 🔓🎉");
+        }
+      }, 600);
+    }
+
+    btnNextLevelUnlock.addEventListener('click', () => {
+      navigateToScreen(3);
+      resetTrapArena();
+    });
+
+    /* ==========================================================================
+       8. SCREEN 3: 3D ARENA TRAP (SUPER DODGING NO & MEGA GROWING YES)
+       ========================================================================== */
+    const btnYesTrap = document.getElementById('btnYesTrap');
+    const btnNoTrap = document.getElementById('btnNoTrap');
+    const trapArena = document.getElementById('trapArena');
+    const trapTauntStatus = document.getElementById('trapTauntStatus');
+
+    let trapAttempts = 0;
+    const trapTauntQuotes = [
+      "Arre pakad ke dikha Kapu Bhasa! 😜",
+      "Didi Firewall: Access Denied! ❌",
+      "Didi ka order hai, haan toh bolna hi padega! 👑",
+      "Aise kaise No? Sahi button green wala hai! 😂",
+      "Nice try Kapu Bhasa! 🐂🏃",
+      "Mera pyara sa stubborn bull! 🧸",
+      "No option is fleeing the screen! 🚀",
+      "Bas kar bhai, ab Yes pe click kar! 💖"
+    ];
+
+    const yesGrowTexts = [
+      "Yes 💕",
+      "YES! (Didi is Boss! 😎)",
+      "HAAN DIDI! (Maan gaya 😜)",
+      "YES YES YES! (Gift ready hai 🎁)",
+      "OF COURSE YES! (Didi is Best 🥰)",
+      "MAIN SURRENDER KARTA HU! 👑"
+    ];
+
+    function resetTrapArena() {
+      trapAttempts = 0;
+      btnYesTrap.style.transform = 'scale(1)';
+      btnYesTrap.textContent = "Yes 💕";
+      btnNoTrap.style.transform = 'translate(0, 0) rotate(0deg)';
+      btnNoTrap.style.position = 'relative';
+      trapTauntStatus.textContent = "(Hint: 'No' dabana namumkin hai! Sahi button YES hai! 😜)";
+    }
+
+    function executeNoDodge() {
+      sound.whoosh();
+      trapAttempts++;
+
+      // Full screen 3D dodge physics
+      const maxRangeX = Math.min(window.innerWidth / 2 - 60, 260);
+      const maxRangeY = 70;
+
+      const randX = (Math.random() * 2 - 1) * maxRangeX;
+      const randY = (Math.random() * 2 - 1) * maxRangeY;
+      const randRot = (Math.random() * 40 - 20);
+
+      btnNoTrap.style.position = 'absolute';
+      btnNoTrap.style.transform = `translate3d(${randX}px, ${randY}px, 0) rotate(${randRot}deg)`;
+
+      // Grow Yes Button
+      const scaleVal = 1 + (trapAttempts * 0.18);
+      btnYesTrap.style.transform = `scale(${Math.min(scaleVal, 2.0)})`;
+
+      const txtIdx = Math.min(trapAttempts, yesGrowTexts.length - 1);
+      btnYesTrap.textContent = yesGrowTexts[txtIdx];
+
+      const tauntIdx = (trapAttempts - 1) % trapTauntQuotes.length;
+      trapTauntStatus.textContent = trapTauntQuotes[tauntIdx];
+      trapTauntStatus.style.color = '#FFD700';
+
+      if (navigator.vibrate) navigator.vibrate(60);
+    }
+
+    btnNoTrap.addEventListener('mouseenter', executeNoDodge);
+    btnNoTrap.addEventListener('touchstart', (e) => { e.preventDefault(); executeNoDodge(); });
+    btnNoTrap.addEventListener('click', (e) => { e.preventDefault(); executeNoDodge(); });
+
+    btnYesTrap.addEventListener('click', () => {
+      sound.fanfare();
+
+      // Mega Grand Fireworks Confetti
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 8, angle: 60, spread: 60, origin: { x: 0 } });
+        confetti({ particleCount: 8, angle: 120, spread: 60, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+
+      showToast("Yayy! Didi always wins! 🎉❤️");
+      navigateToScreen(4);
+    });
+
+    /* ==========================================================================
+       9. SCREEN 4: 3D ENVELOPE OPENING CEREMONY
+       ========================================================================== */
+    const rakhiEnvelopeBox = document.getElementById('rakhiEnvelopeBox');
+    const btnOpenEnvelopeAction = document.getElementById('btnOpenEnvelopeAction');
+    const envelopeCeremonyStage = document.getElementById('envelopeCeremonyStage');
+    const finaleCosmosUniverse = document.getElementById('finaleCosmosUniverse');
+
+    function triggerEnvelopeOpen() {
+      sound.fanfare();
+      rakhiEnvelopeBox.classList.add('open');
+
+      confetti({ particleCount: 120, spread: 100, origin: { y: 0.6 } });
+
+      setTimeout(() => {
+        envelopeCeremonyStage.style.opacity = '0';
+        envelopeCeremonyStage.style.transform = 'scale(0.75)';
+        setTimeout(() => {
+          envelopeCeremonyStage.style.display = 'none';
+          finaleCosmosUniverse.classList.add('active');
+          init3DFlyingCosmos();
+          showToast("Memory Cosmos Activated! Click any photo to view! 📸✨");
+        }, 500);
+      }, 1200);
+    }
+
+    rakhiEnvelopeBox.addEventListener('click', triggerEnvelopeOpen);
+    btnOpenEnvelopeAction.addEventListener('click', triggerEnvelopeOpen);
+
+    /* ==========================================================================
+       10. CONTINUOUS FULLSCREEN 3D FLYING PHOTO UNIVERSE ENGINE
+       ========================================================================== */
+    const cosmosContainer = document.getElementById('flyingCosmosLayer');
+    let flyingEntities = [];
+    let cosmosAnimFrame = null;
+
+    class Flying3DPolaroid {
+      constructor(photoItem, idx) {
+        this.photo = photoItem;
+        this.idx = idx;
+        this.element = document.createElement('div');
+        this.element.className = 'flying-polaroid-3d';
+
+        const randTapeRot = (Math.random() * 12 - 6).toFixed(1);
+        this.element.innerHTML = `
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(${randTapeRot}deg);"></div>
+          <img src="${photoItem.url}" class="flying-polaroid-img" alt="${photoItem.caption}" loading="lazy"/>
+          <div class="flying-polaroid-caption">${photoItem.caption}</div>
+        `;
+
+        cosmosContainer.appendChild(this.element);
+
+        // Click to inspect
+        this.element.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openMediaModal(photoItem.url, photoItem.caption);
+        });
+
+        this.initPhysics();
+      }
+
+      initPhysics() {
+        this.width = window.innerWidth < 600 ? 110 : 150;
+        this.height = window.innerWidth < 600 ? 140 : 185;
+        this.x = Math.random() * (window.innerWidth - this.width);
+        this.y = Math.random() * (window.innerHeight - this.height - 200) + 40;
+
+        const speed = Math.random() * 0.8 + 0.45;
+        const angle = Math.random() * Math.PI * 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+
+        this.rot = Math.random() * 24 - 12;
+        this.vRot = (Math.random() - 0.5) * 0.25;
+        this.scale = Math.random() * 0.2 + 0.9;
+        this.depthZ = Math.random() * 140 - 70;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rot += this.vRot;
+
+        const padX = 5;
+        const padY = 25;
+        const bottomLimit = window.innerHeight - 170;
+
+        if (this.x <= padX) {
+          this.x = padX;
+          this.vx = Math.abs(this.vx);
+        } else if (this.x + this.width >= window.innerWidth - padX) {
+          this.x = window.innerWidth - this.width - padX;
+          this.vx = -Math.abs(this.vx);
+        }
+
+        if (this.y <= padY) {
+          this.y = padY;
+          this.vy = Math.abs(this.vy);
+        } else if (this.y + this.height >= bottomLimit) {
+          this.y = bottomLimit - this.height;
+          this.vy = -Math.abs(this.vy);
+        }
+
+        this.element.style.transform = `translate3d(${this.x.toFixed(1)}px, ${this.y.toFixed(1)}px, ${this.depthZ.toFixed(1)}px) rotate(${this.rot.toFixed(1)}deg) scale(${this.scale})`;
+      }
+    }
+
+    class FlyingCosmosSticker {
+      constructor(emoji) {
+        this.element = document.createElement('div');
+        this.element.className = 'flying-cosmos-sticker';
+        this.element.textContent = emoji;
+        this.element.style.fontSize = `${Math.random() * 1.8 + 2.0}rem`;
+        cosmosContainer.appendChild(this.element);
+
+        this.x = Math.random() * window.innerWidth;
+        this.y = Math.random() * window.innerHeight;
+        const speed = Math.random() * 0.9 + 0.4;
+        const angle = Math.random() * Math.PI * 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.rot = 0;
+        this.vRot = (Math.random() - 0.5) * 0.7;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rot += this.vRot;
+
+        if (this.x < -50) this.x = window.innerWidth + 30;
+        if (this.x > window.innerWidth + 50) this.x = -30;
+        if (this.y < -50) this.y = window.innerHeight + 30;
+        if (this.y > window.innerHeight + 50) this.y = -30;
+
+        this.element.style.transform = `translate3d(${this.x.toFixed(1)}px, ${this.y.toFixed(1)}px, 0) rotate(${this.rot.toFixed(1)}deg)`;
+      }
+    }
+
+    function init3DFlyingCosmos() {
+      cosmosContainer.innerHTML = '';
+      flyingEntities = [];
+
+      // Spawn all 38+ user photos in 3D
+      RAKHI_APP_DATA.photos.forEach((photo, idx) => {
+        flyingEntities.push(new Flying3DPolaroid(photo, idx));
+      });
+
+      // Spawn dynamic 3D stickers (bulls, teddies, rakhis, flowers)
+      const specialStickers = ["🐂", "🧸", "🪢", "🌸", "💖", "🏵️", "🐂", "🧸", "🌼", "✨"];
+      specialStickers.forEach(emoji => {
+        flyingEntities.push(new FlyingCosmosSticker(emoji));
+      });
+
+      if (cosmosAnimFrame) cancelAnimationFrame(cosmosAnimFrame);
+
+      function loopCosmos() {
+        flyingEntities.forEach(ent => ent.update());
+        cosmosAnimFrame = requestAnimationFrame(loopCosmos);
+      }
+      loopCosmos();
+    }
+
+    /* ==========================================================================
+       11. MEDIA INSPECTION MODAL (PHOTOS, VIDEOS & HANDWRITTEN LETTER)
+       ========================================================================== */
+    const mediaModal = document.getElementById('mediaModal');
+    const modalMediaContainer = document.getElementById('modalMediaContainer');
+    const modalCaptionDisplay = document.getElementById('modalCaptionDisplay');
+    const btnCloseMediaModal = document.getElementById('btnCloseMediaModal');
+
+    function openMediaModal(mediaUrl, caption) {
+      sound.pop();
+      modalCaptionDisplay.textContent = caption;
+
+      if (mediaUrl.endsWith('.mp4')) {
+        modalMediaContainer.innerHTML = `
+          <video src="${mediaUrl}" controls autoplay playsinline class="modal-media-display"></video>
+        `;
+      } else {
+        modalMediaContainer.innerHTML = `
+          <img src="${mediaUrl}" alt="${caption}" class="modal-media-display"/>
+        `;
+      }
+
+      mediaModal.classList.add('active');
+
+      confetti({ particleCount: 30, spread: 60, origin: { y: 0.5 } });
+    }
+
+    btnCloseMediaModal.addEventListener('click', () => {
+      mediaModal.classList.remove('active');
+      modalMediaContainer.innerHTML = '';
+    });
+
+    mediaModal.addEventListener('click', (e) => {
+      if (e.target === mediaModal) {
+        mediaModal.classList.remove('active');
+        modalMediaContainer.innerHTML = '';
+      }
+    });
+
+    // View Didi's Handwritten Letter Button
+    document.getElementById('btnViewHandwrittenLetter').addEventListener('click', () => {
+      openMediaModal(RAKHI_APP_DATA.letterUrl, "Didi's Letter for Kapu Bhasa 📜❤️");
+    });
+
+    /* ==========================================================================
+       12. KAL PNA / DIDI'S AUDIO VOICE NOTE STATION (WITH VISUALIZER)
+       ========================================================================== */
+    const audioTag = document.getElementById('kalpnaVoiceAudioTag');
+    const btnToggleVoiceAudio = document.getElementById('btnToggleVoiceAudio');
+    const btnReplayVoice = document.getElementById('btnReplayVoice');
+    const sisterAudioStation = document.getElementById('sisterAudioStation');
+    const voiceProgressFill = document.getElementById('voiceProgressFill');
+    const voiceProgressRail = document.getElementById('voiceProgressRail');
+    const lblAudioCurrent = document.getElementById('lblAudioCurrent');
+    const lblAudioTotal = document.getElementById('lblAudioTotal');
+
+    let isVoicePlaying = false;
+    let simulatedVoiceTimer = null;
+    let simCurrent = 0;
+    const simDuration = 60;
+
+    function formatTime(s) {
+      const mins = Math.floor(s / 60);
+      const secs = Math.floor(s % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function toggleVoicePlay() {
+      sound.pop();
+      if (!isVoicePlaying) {
+        startVoiceAudio();
+      } else {
+        pauseVoiceAudio();
+      }
+    }
+
+    function startVoiceAudio() {
+      isVoicePlaying = true;
+      btnToggleVoiceAudio.textContent = '❚❚';
+      sisterAudioStation.classList.add('playing');
+
+      const playPromise = audioTag.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          runSimulatedAudio();
+        });
+      }
+    }
+
+    function pauseVoiceAudio() {
+      isVoicePlaying = false;
+      btnToggleVoiceAudio.textContent = '▶';
+      sisterAudioStation.classList.remove('playing');
+      audioTag.pause();
+      if (simulatedVoiceTimer) clearInterval(simulatedVoiceTimer);
+    }
+
+    function runSimulatedAudio() {
+      if (simulatedVoiceTimer) clearInterval(simulatedVoiceTimer);
+      simulatedVoiceTimer = setInterval(() => {
+        simCurrent += 1;
+        const pct = (simCurrent / simDuration) * 100;
+        voiceProgressFill.style.width = `${Math.min(pct, 100)}%`;
+        lblAudioCurrent.textContent = formatTime(simCurrent);
+        lblAudioTotal.textContent = formatTime(simDuration);
+
+        if (simCurrent >= simDuration) {
+          pauseVoiceAudio();
+          simCurrent = 0;
+          voiceProgressFill.style.width = '0%';
+          lblAudioCurrent.textContent = '0:00';
+          showToast("Voice message finished! Click Replay to listen again 💖");
+        }
+      }, 1000);
+    }
+
+    audioTag.addEventListener('loadedmetadata', () => {
+      if (audioTag.duration && !isNaN(audioTag.duration)) {
+        lblAudioTotal.textContent = formatTime(audioTag.duration);
+      }
+    });
+
+    audioTag.addEventListener('timeupdate', () => {
+      if (audioTag.duration && !isNaN(audioTag.duration)) {
+        const pct = (audioTag.currentTime / audioTag.duration) * 100;
+        voiceProgressFill.style.width = `${pct}%`;
+        lblAudioCurrent.textContent = formatTime(audioTag.currentTime);
+        lblAudioTotal.textContent = formatTime(audioTag.duration);
+      }
+    });
+
+    audioTag.addEventListener('ended', () => {
+      pauseVoiceAudio();
+      voiceProgressFill.style.width = '0%';
+      lblAudioCurrent.textContent = '0:00';
+      showToast("Voice message finished! 💖");
+    });
+
+    btnToggleVoiceAudio.addEventListener('click', toggleVoicePlay);
+
+    btnReplayVoice.addEventListener('click', () => {
+      simCurrent = 0;
+      audioTag.currentTime = 0;
+      voiceProgressFill.style.width = '0%';
+      lblAudioCurrent.textContent = '0:00';
+      startVoiceAudio();
+    });
+
+    // Timeline Scrubber
+    voiceProgressRail.addEventListener('click', (e) => {
+      const rect = voiceProgressRail.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (audioTag.duration && !isNaN(audioTag.duration)) {
+        audioTag.currentTime = ratio * audioTag.duration;
+      } else {
+        simCurrent = Math.floor(ratio * simDuration);
+        voiceProgressFill.style.width = `${ratio * 100}%`;
+        lblAudioCurrent.textContent = formatTime(simCurrent);
+      }
+    });
+
+    /* ==========================================================================
+       13. SEND SISTER A TIGHT HUG CELEBRATION
+       ========================================================================== */
+    const btnSendMegaHug = document.getElementById('btnSendMegaHug');
+    btnSendMegaHug.addEventListener('click', () => {
+      sound.fanfare();
+      showToast("A huge warm hug sent to Didi! 🫂💖");
+
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 15,
+            spread: 80,
+            origin: { x: Math.random() * 0.6 + 0.2, y: 0.75 }
+          });
+        }, i * 90);
+      }
+    });
+
+    // Initial label default
+    lblAudioTotal.textContent = "0:45";
+  </script>
+</body>
+</html>
